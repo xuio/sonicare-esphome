@@ -1,0 +1,50 @@
+esphome:
+  name: sonicare-ble-proxy
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf  # IDF is recommended for better BLE proxy support
+
+# Enable logging
+logger:
+  level: DEBUG
+
+# Enable Home Assistant API
+api:
+  id: ha_api
+
+ota:
+  platform: esphome
+  password: esphome
+
+wifi:
+  ssid: example
+  password: pass
+
+web_server:
+  port: 80
+  ota: false
+  local: true
+
+esp32_ble_tracker:
+  scan_parameters:
+    interval: 1100ms
+    window: 1100ms
+
+packages:
+  sonicare_v6ak: !include
+    file: packages/sonicare.yaml
+    vars:
+      id: sonicare_v6ak
+      name: ""
+      mac: 24:E5:AA:D5:11:22
+
+sensor:
+  - platform: wifi_signal
+    name: "${node_name} WiFi Signal"
+    entity_category: diagnostic
+
+button:
+  - platform: restart
+    name: "${node_name} restart"
